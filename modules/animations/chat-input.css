@@ -4,6 +4,7 @@
 
 .chat_z_gUBg .chatContent_z_gUBg {
   --input-height: 0px;
+  --reply-height: 0px;
   --animation-speed: 0.25s;
   --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -17,11 +18,15 @@
 }
 
 .chat_z_gUBg .chatContent_z_gUBg:has(.form_z_gUBg [data-slate-editor="true"][contenteditable="true"]) {
-  --input-height: 52px;
+  --input-height: calc(52px + var(--reply-height));
 }
 
 .chat_z_gUBg .chatContent_z_gUBg:has(.form_z_gUBg [data-slate-editor="true"][contenteditable="true"]):has(.form_z_gUBg [class*="slowMode"]) {
-  --input-height: 80px;
+  --input-height: calc(80px + var(--reply-height));
+}
+
+.chat_z_gUBg .chatContent_z_gUBg:has(.form_z_gUBg [class*="replyBar"]) {
+  --reply-height: 40px;
 }
 
 /* ╔══════════════════════════╦═════════════════════════════════════════════════════════════════════════════[─]═[□]═[×]═╗ */
@@ -51,7 +56,8 @@
 .chat_z_gUBg .chatContent_z_gUBg:has(.form_z_gUBg [data-slate-editor="true"][contenteditable="true"]):is(
   :hover,
   :has(.form_z_gUBg [data-slate-string]:not(:empty)),
-  :has(.form_z_gUBg [data-slate-void="true"])
+  :has(.form_z_gUBg [data-slate-void="true"]),
+  :has(.form_z_gUBg [class*="replyBar"])
 ) {
   --input-offset: calc(-1 * var(--input-height));
   --input-opacity: 1;
