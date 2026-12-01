@@ -1,20 +1,71 @@
 /* ╔══════════════════════════╦═════════════════════════════════════════════════════════════════════════════[─]═[□]═[×]═╗ */
-/* ║ Chat-Input               ║ Normal                                                                                  ║ */
+/* ║ Chat-Input               ║ Configuration                                                                           ║ */
 /* ╚══════════════════════════╩═════════════════════════════════════════════════════════════════════════════════════════╝ */
 
-.chat_z_gUBg .form_z_gUBg {
-  max-height: 0%;
-  transition: all 0.2s ease-in-out;
-  opacity: 0;
+.chat_z_gUBg .chatContent_z_gUBg {
+  --input-height: 52px;
+  --animation-speed: 0.25s;
+  --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --input-offset: var(--input-height);
+  --input-opacity: 0;
+  --message-offset: 0px;
+  --input-interaction: none;
+
+  position: relative;
+  overflow: clip;
 }
 
 /* ╔══════════════════════════╦═════════════════════════════════════════════════════════════════════════════[─]═[□]═[×]═╗ */
-/* ║ Chat-Input               ║ Hover                                                                                   ║ */
+/* ║ Chat-Input               ║ Normal                                                                                  ║ */
 /* ╚══════════════════════════╩═════════════════════════════════════════════════════════════════════════════════════════╝ */
 
+.chat_z_gUBg .chatContent_z_gUBg .form_z_gUBg,
 .chat_z_gUBg .chatContent_z_gUBg:hover .form_z_gUBg {
-  max-height: 100%;
-  margin-bottom: 0px;
-  transition: all 0.2s ease-in-out;
-  opacity: 100;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: none;
+  margin-bottom: 0;
+
+  transform: translate3d(0, var(--input-offset), 0);
+  opacity: var(--input-opacity);
+  pointer-events: var(--input-interaction);
+
+  transition:
+    transform var(--animation-speed) var(--animation-easing),
+    opacity var(--animation-speed) var(--animation-easing);
+
+  will-change: transform, opacity;
+}
+
+/* ╔══════════════════════════╦═════════════════════════════════════════════════════════════════════════════[─]═[□]═[×]═╗ */
+/* ║ Chat-Input               ║ Hover / Typing                                                                          ║ */
+/* ╚══════════════════════════╩═════════════════════════════════════════════════════════════════════════════════════════╝ */
+
+.chat_z_gUBg .chatContent_z_gUBg:is(
+  :hover,
+  :has(.form_z_gUBg [data-slate-string]:not(:empty)),
+  :has(.form_z_gUBg [data-slate-void="true"])
+) {
+  --input-offset: 0px;
+  --input-opacity: 1;
+  --message-offset: calc(-1 * var(--input-height));
+  --input-interaction: auto;
+}
+
+/* ╔══════════════════════════╦═════════════════════════════════════════════════════════════════════════════[─]═[□]═[×]═╗ */
+/* ║ Chat-Input               ║ Synchronized Message Animation                                                          ║ */
+/* ╚══════════════════════════╩═════════════════════════════════════════════════════════════════════════════════════════╝ */
+
+.chat_z_gUBg .chatContent_z_gUBg > :has(
+  [data-list-id="chat-messages"]
+) {
+  transform: translate3d(0, var(--message-offset), 0);
+
+  transition:
+    transform var(--animation-speed) var(--animation-easing);
+
+  will-change: transform;
 }
